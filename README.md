@@ -10,7 +10,7 @@
 
 ## What it does
 
-Shows VI Translator's translations on a Samsung Smart TV (Tizen, 2018 models and later), over the
+Shows VI Translator's translations on a Samsung Smart TV (Tizen, 2015 models and later), over the
 game from your console on an HDMI input.
 
 A Samsung TV lets no app draw over another input or app, so this app shows the console's HDMI
