@@ -29,7 +29,7 @@ privilege needs partner level on the TV models you target.
 | --- | --- |
 | Category | Utilities (or Lifestyle) |
 | Price | Free |
-| Model years | 2018 and later |
+| Model years | 2015 and later (Tizen 2.3+; pick the oldest Seller Office still accepts) |
 | Privacy policy | https://vitranslator.app/privacy/ |
 | Age rating | All ages |
 
