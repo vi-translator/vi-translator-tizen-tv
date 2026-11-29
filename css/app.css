@@ -1,20 +1,10 @@
 /* The desktop app's Vice City look (its dark theme): night purple, a sunset gradient, neon teal. */
+/* Plain colours (no CSS variables) and -webkit- flexbox: it runs on 2015-2017 TVs' web engines too
+   (Tizen 2.3 and 2.4's WebKit, 3.0's Chromium 47). */
 @font-face {
   font-family: "Changa";
   src: url("../fonts/changa.ttf") format("truetype");
   font-weight: 200 800;
-}
-
-:root {
-  --bg: #0f0b17;
-  --bg-glow: #3a1236;
-  --panel: #20182b;
-  --text: #f1ebf8;
-  --muted: #a193b5;
-  --pink: #ff5aa5;
-  --orange: #ff9a4a;
-  --neon: #3ef0d8;
-  --warn: #ffb35c;
 }
 
 html,
@@ -26,7 +16,7 @@ body {
   /* transparent: the HDMI picture is shown behind this page */
   background: transparent;
   font-family: "Changa", sans-serif;
-  color: var(--text);
+  color: #f1ebf8;
 }
 
 .hidden {
@@ -51,22 +41,30 @@ body {
   top: 0;
   right: 0;
   bottom: 0;
+  display: -webkit-flex;
   display: flex;
+  -webkit-align-items: center;
   align-items: center;
+  -webkit-justify-content: center;
   justify-content: center;
-  background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 33%, #1c1030 66%, var(--bg-glow) 100%);
+  background: linear-gradient(to bottom, #0f0b17 0%, #0f0b17 33%, #1c1030 66%, #3a1236 100%);
 }
 
 .column {
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-align-items: center;
   align-items: center;
   text-align: center;
 }
 
 .brand {
   direction: ltr;
+  display: -webkit-flex;
   display: flex;
+  -webkit-align-items: center;
   align-items: center;
 }
 .brand img {
@@ -79,7 +77,7 @@ body {
   font-size: 66px;
   font-weight: 800;
   padding: 0 18px;
-  background: linear-gradient(to right, var(--pink), var(--orange));
+  background: linear-gradient(to right, #ff5aa5, #ff9a4a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -91,7 +89,7 @@ body {
   width: 780px;
   height: 4px;
   margin: 14px 0 50px;
-  background: linear-gradient(to right, rgba(255, 90, 165, 0), var(--pink), var(--orange), rgba(255, 154, 74, 0));
+  background: linear-gradient(to right, rgba(255, 90, 165, 0), #ff5aa5, #ff9a4a, rgba(255, 154, 74, 0));
 }
 
 .text {
@@ -99,7 +97,7 @@ body {
 }
 .muted {
   font-size: 24px;
-  color: var(--muted);
+  color: #a193b5;
 }
 .small {
   font-size: 21px;
@@ -110,7 +108,7 @@ body {
   font-size: 144px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: var(--neon);
+  color: #3ef0d8;
   text-shadow: 0 0 27px rgba(62, 240, 216, 0.67);
   padding: 18px 0;
   direction: ltr;
@@ -123,8 +121,11 @@ body {
   left: 50%;
   bottom: 80px;
   transform: translateX(-50%);
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-align-items: center;
   align-items: center;
   padding: 30px 60px 40px;
   border-radius: 27px;
@@ -146,7 +147,9 @@ body {
 }
 
 .status {
+  display: -webkit-flex;
   display: flex;
+  -webkit-align-items: center;
   align-items: center;
   font-size: 39px;
   font-weight: 650;
@@ -157,16 +160,17 @@ body {
   border-radius: 50%;
   -webkit-margin-end: 21px;
   margin-inline-end: 21px;
-  background: var(--orange);
+  background: #ff9a4a;
 }
 .dot.ok {
-  background: var(--neon);
+  background: #3ef0d8;
 }
 .dot.off {
-  background: var(--warn);
+  background: #ffb35c;
 }
 
 .buttons {
+  display: -webkit-flex;
   display: flex;
   margin-top: 40px;
 }
@@ -176,13 +180,13 @@ body {
   font-family: inherit;
   font-size: 26px;
   font-weight: 650;
-  color: var(--text);
+  color: #f1ebf8;
   height: 90px;
   padding: 0 48px;
   margin: 0 15px;
   border-radius: 45px;
   border: 3px solid rgba(255, 90, 165, 0.4);
-  background: var(--panel);
+  background: #20182b;
   outline: none;
   transition: transform 0.12s;
 }
@@ -190,13 +194,15 @@ body {
 .button.focus {
   color: #fff;
   border-color: transparent;
-  background: linear-gradient(to right, var(--pink), var(--orange));
+  background: linear-gradient(to right, #ff5aa5, #ff9a4a);
   transform: scale(1.06);
 }
 
 /* the language button: compact, a globe and the language in use */
 .lang-button {
+  display: -webkit-flex;
   display: flex;
+  -webkit-align-items: center;
   align-items: center;
 }
 .lang-button svg {
@@ -204,6 +210,7 @@ body {
   height: 30px;
   -webkit-margin-end: 14px;
   margin-inline-end: 14px;
+  -webkit-flex: none;
   flex: none;
 }
 .corner {
@@ -258,7 +265,7 @@ body {
   transform: none;
 }
 .item.chosen {
-  color: var(--neon);
+  color: #3ef0d8;
   border-color: rgba(62, 240, 216, 0.5);
 }
 .item.chosen:focus {
@@ -287,14 +294,18 @@ body {
   top: 40px;
   left: 0;
   width: 1920px;
+  display: -webkit-flex;
   display: flex;
+  -webkit-justify-content: center;
   justify-content: center;
   pointer-events: none;
   z-index: 5;
 }
 .source-note .note {
   max-width: 1000px;
+  display: -webkit-flex;
   display: flex;
+  -webkit-align-items: center;
   align-items: center;
   padding: 12px 36px;
   border-radius: 30px;
@@ -304,12 +315,13 @@ body {
   border: 2px solid rgba(255, 179, 92, 0.6);
 }
 .note-dot {
+  -webkit-flex: none;
   flex: none;
   width: 16px;
   height: 16px;
   border-radius: 50%;
   margin: 0 20px 0 0;
-  background: var(--warn);
+  background: #ffb35c;
 }
 [dir="rtl"] .note-dot {
   margin: 0 0 0 20px;

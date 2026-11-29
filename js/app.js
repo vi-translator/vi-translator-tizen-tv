@@ -14,10 +14,17 @@
  * While the PC or phone doesn't answer (iOS pauses the phone app when the player switches to Remote
  * Play), a note at the top says so, and goes when it answers again.
  *
- * Plain ES5: it runs on the 2018 TVs' web engine (Chromium 56).
+ * Plain ES5, without newer DOM calls (no Element.closest): it runs on 2015-2017 TVs' web engines too
+ * (Tizen 2.3 and 2.4's WebKit, 3.0's Chromium 47).
  */
 (function () {
   "use strict";
+
+  /** Is el inside an element with the class "hidden" (or one itself)? (Element.closest is newer than 2015-2017 TVs.) */
+  function inHidden(el) {
+    for (; el && el.classList; el = el.parentNode) if (el.classList.contains("hidden")) return true;
+    return false;
+  }
 
   /** where VI Translator on the PC answers on the home network (its default port) */
   var PC_PORT = 8791;
@@ -800,7 +807,7 @@
     hide: function () {
       picker.open = false;
       $("languages").classList.add("hidden");
-      if (picker.back && !picker.back.closest(".hidden")) picker.back.focus();
+      if (picker.back && !inHidden(picker.back)) picker.back.focus();
       else focusDefault();
     },
 
